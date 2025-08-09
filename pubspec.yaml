@@ -23,7 +23,6 @@ dependencies:
   # Drift db
   drift: ^2.26.1
   drift_flutter: ^0.2.5
-  drift_dev: ^2.26.0
 
   # tostore db
   tostore: ^2.2.2
@@ -40,10 +39,17 @@ dev_dependencies:
   isar_community_generator:
     path: c:/Projects/frontline-frontend/vendor/isar-community/packages/isar_community_generator
 
-  build_web_compilers: ^4.2.1
-  build: ^2.5.4
   freezed: ^3.1.0
   json_serializable: ^6.9.5
+
+  drift_dev: ^2.26.0
+  # We use this to compile the shared web worker for the web database. This dependency
+  # isn't required for most apps. You only need it if you want to target the web, use
+  # web workers for drift AND want to compile those web workers through `build_runner`.
+  # Either way, using this package with Flutter requires a delicate setup described in
+  # `build.yaml`.
+  build_web_compilers: ^4.2.1
+  build: ^2.5.4
 
 flutter:
   uses-material-design: true
