@@ -3,322 +3,429 @@
 part of 'student_db_model.dart';
 
 // **************************************************************************
-// IsarCollectionGenerator
+// _IsarCollectionGenerator
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
-
-/// Web-safe hash function that generates consistent IDs across platforms
-/// without using large integer literals that break JavaScript compilation
-int _webSafeHash(String input, [int seed = 0]) {
-  // Use a simple but effective hash algorithm that works on all platforms
-  // This is based on the djb2 algorithm but modified to stay within safe integer range
-  var hash = 5381 + seed;
-  for (var i = 0; i < input.length; i++) {
-    hash = ((hash << 5) + hash + input.codeUnitAt(i)) & 0x7FFFFFFF;
-  }
-  return hash;
-}
+// ignore_for_file: duplicate_ignore, invalid_use_of_protected_member, lines_longer_than_80_chars, constant_identifier_names, avoid_js_rounded_ints, no_leading_underscores_for_local_identifiers, require_trailing_commas, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_in_if_null_operators, library_private_types_in_public_api, prefer_const_constructors
+// ignore_for_file: type=lint
 
 extension GetStudentDBModelCollection on Isar {
-  IsarCollection<StudentDBModel> get studentDBModels => this.collection();
+  IsarCollection<String, StudentDBModel> get studentDBModels =>
+      this.collection();
 }
 
-final StudentDBModelSchema = CollectionSchema(
-  name: r'StudentDBModel',
-  idGenerator: () => _webSafeHash(r'StudentDBModel'),
-  properties: {
-    r'name': PropertySchema(id: 0, name: r'name', type: IsarType.string),
-    r'old': PropertySchema(id: 1, name: r'old', type: IsarType.long),
-  },
-
-  estimateSize: _studentDBModelEstimateSize,
-  serialize: _studentDBModelSerialize,
-  deserialize: _studentDBModelDeserialize,
-  deserializeProp: _studentDBModelDeserializeProp,
-  idName: r'id',
-  indexes: {},
-  links: {},
-  embeddedSchemas: {},
-
-  getId: _studentDBModelGetId,
-  getLinks: _studentDBModelGetLinks,
-  attach: _studentDBModelAttach,
-  version: '3.2.0-dev.1',
+const StudentDBModelSchema = IsarGeneratedSchema(
+  schema: IsarSchema(
+    name: 'StudentDBModel',
+    idName: 'id',
+    embedded: false,
+    properties: [
+      IsarPropertySchema(name: 'id', type: IsarType.string),
+      IsarPropertySchema(name: 'name', type: IsarType.string),
+      IsarPropertySchema(name: 'old', type: IsarType.long),
+    ],
+    indexes: [],
+  ),
+  converter: IsarObjectConverter<String, StudentDBModel>(
+    serialize: serializeStudentDBModel,
+    deserialize: deserializeStudentDBModel,
+    deserializeProperty: deserializeStudentDBModelProp,
+  ),
+  embeddedSchemas: [],
 );
 
-int _studentDBModelEstimateSize(
-  StudentDBModel object,
-  List<int> offsets,
-  Map<Type, List<int>> allOffsets,
-) {
-  var bytesCount = offsets.last;
-  bytesCount += 3 + object.name.length * 3;
-  return bytesCount;
+@isarProtected
+int serializeStudentDBModel(IsarWriter writer, StudentDBModel object) {
+  IsarCore.writeString(writer, 1, object.id);
+  {
+    final value = object.name;
+    if (value == null) {
+      IsarCore.writeNull(writer, 2);
+    } else {
+      IsarCore.writeString(writer, 2, value);
+    }
+  }
+  IsarCore.writeLong(writer, 3, object.old ?? -9223372036854775808);
+  return Isar.fastHash(object.id);
 }
 
-void _studentDBModelSerialize(
-  StudentDBModel object,
-  IsarWriter writer,
-  List<int> offsets,
-  Map<Type, List<int>> allOffsets,
-) {
-  writer.writeString(offsets[0], object.name);
-  writer.writeLong(offsets[1], object.old);
-}
-
-StudentDBModel _studentDBModelDeserialize(
-  Id id,
-  IsarReader reader,
-  List<int> offsets,
-  Map<Type, List<int>> allOffsets,
-) {
-  final object = StudentDBModel();
-  object.id = id;
-  object.name = reader.readString(offsets[0]);
-  object.old = reader.readLong(offsets[1]);
+@isarProtected
+StudentDBModel deserializeStudentDBModel(IsarReader reader) {
+  final String _id;
+  _id = IsarCore.readString(reader, 1) ?? '';
+  final String? _name;
+  _name = IsarCore.readString(reader, 2);
+  final int? _old;
+  {
+    final value = IsarCore.readLong(reader, 3);
+    if (value == -9223372036854775808) {
+      _old = null;
+    } else {
+      _old = value;
+    }
+  }
+  final object = StudentDBModel(id: _id, name: _name, old: _old);
   return object;
 }
 
-P _studentDBModelDeserializeProp<P>(
-  IsarReader reader,
-  int propertyId,
-  int offset,
-  Map<Type, List<int>> allOffsets,
-) {
-  switch (propertyId) {
-    case 0:
-      return (reader.readString(offset)) as P;
+@isarProtected
+dynamic deserializeStudentDBModelProp(IsarReader reader, int property) {
+  switch (property) {
     case 1:
-      return (reader.readLong(offset)) as P;
-    default:
-      throw IsarError('Unknown property with id $propertyId');
-  }
-}
-
-Id _studentDBModelGetId(StudentDBModel object) {
-  return object.id;
-}
-
-List<IsarLinkBase<dynamic>> _studentDBModelGetLinks(StudentDBModel object) {
-  return [];
-}
-
-void _studentDBModelAttach(
-  IsarCollection<dynamic> col,
-  Id id,
-  StudentDBModel object,
-) {
-  object.id = id;
-}
-
-extension StudentDBModelQueryWhereSort
-    on QueryBuilder<StudentDBModel, StudentDBModel, QWhere> {
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterWhere> anyId() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(const IdWhereClause.any());
-    });
-  }
-}
-
-extension StudentDBModelQueryWhere
-    on QueryBuilder<StudentDBModel, StudentDBModel, QWhereClause> {
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterWhereClause> idEqualTo(
-    Id id,
-  ) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
-    });
-  }
-
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterWhereClause> idNotEqualTo(
-    Id id,
-  ) {
-    return QueryBuilder.apply(this, (query) {
-      if (query.whereSort == Sort.asc) {
-        return query
-            .addWhereClause(
-              IdWhereClause.lessThan(upper: id, includeUpper: false),
-            )
-            .addWhereClause(
-              IdWhereClause.greaterThan(lower: id, includeLower: false),
-            );
-      } else {
-        return query
-            .addWhereClause(
-              IdWhereClause.greaterThan(lower: id, includeLower: false),
-            )
-            .addWhereClause(
-              IdWhereClause.lessThan(upper: id, includeUpper: false),
-            );
+      return IsarCore.readString(reader, 1) ?? '';
+    case 2:
+      return IsarCore.readString(reader, 2);
+    case 3:
+      {
+        final value = IsarCore.readLong(reader, 3);
+        if (value == -9223372036854775808) {
+          return null;
+        } else {
+          return value;
+        }
       }
-    });
+    default:
+      throw ArgumentError('Unknown property: $property');
   }
+}
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterWhereClause> idGreaterThan(
-    Id id, {
-    bool include = false,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(
-        IdWhereClause.greaterThan(lower: id, includeLower: include),
-      );
-    });
-  }
+sealed class _StudentDBModelUpdate {
+  bool call({required String id, String? name, int? old});
+}
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterWhereClause> idLessThan(
-    Id id, {
-    bool include = false,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(
-        IdWhereClause.lessThan(upper: id, includeUpper: include),
-      );
-    });
-  }
+class _StudentDBModelUpdateImpl implements _StudentDBModelUpdate {
+  const _StudentDBModelUpdateImpl(this.collection);
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterWhereClause> idBetween(
-    Id lowerId,
-    Id upperId, {
-    bool includeLower = true,
-    bool includeUpper = true,
+  final IsarCollection<String, StudentDBModel> collection;
+
+  @override
+  bool call({required String id, Object? name = ignore, Object? old = ignore}) {
+    return collection.updateProperties(
+          [id],
+          {
+            if (name != ignore) 2: name as String?,
+            if (old != ignore) 3: old as int?,
+          },
+        ) >
+        0;
+  }
+}
+
+sealed class _StudentDBModelUpdateAll {
+  int call({required List<String> id, String? name, int? old});
+}
+
+class _StudentDBModelUpdateAllImpl implements _StudentDBModelUpdateAll {
+  const _StudentDBModelUpdateAllImpl(this.collection);
+
+  final IsarCollection<String, StudentDBModel> collection;
+
+  @override
+  int call({
+    required List<String> id,
+    Object? name = ignore,
+    Object? old = ignore,
   }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(
-        IdWhereClause.between(
-          lower: lowerId,
-          includeLower: includeLower,
-          upper: upperId,
-          includeUpper: includeUpper,
-        ),
-      );
+    return collection.updateProperties(id, {
+      if (name != ignore) 2: name as String?,
+      if (old != ignore) 3: old as int?,
     });
   }
+}
+
+extension StudentDBModelUpdate on IsarCollection<String, StudentDBModel> {
+  _StudentDBModelUpdate get update => _StudentDBModelUpdateImpl(this);
+
+  _StudentDBModelUpdateAll get updateAll => _StudentDBModelUpdateAllImpl(this);
+}
+
+sealed class _StudentDBModelQueryUpdate {
+  int call({String? name, int? old});
+}
+
+class _StudentDBModelQueryUpdateImpl implements _StudentDBModelQueryUpdate {
+  const _StudentDBModelQueryUpdateImpl(this.query, {this.limit});
+
+  final IsarQuery<StudentDBModel> query;
+  final int? limit;
+
+  @override
+  int call({Object? name = ignore, Object? old = ignore}) {
+    return query.updateProperties(limit: limit, {
+      if (name != ignore) 2: name as String?,
+      if (old != ignore) 3: old as int?,
+    });
+  }
+}
+
+extension StudentDBModelQueryUpdate on IsarQuery<StudentDBModel> {
+  _StudentDBModelQueryUpdate get updateFirst =>
+      _StudentDBModelQueryUpdateImpl(this, limit: 1);
+
+  _StudentDBModelQueryUpdate get updateAll =>
+      _StudentDBModelQueryUpdateImpl(this);
+}
+
+class _StudentDBModelQueryBuilderUpdateImpl
+    implements _StudentDBModelQueryUpdate {
+  const _StudentDBModelQueryBuilderUpdateImpl(this.query, {this.limit});
+
+  final QueryBuilder<StudentDBModel, StudentDBModel, QOperations> query;
+  final int? limit;
+
+  @override
+  int call({Object? name = ignore, Object? old = ignore}) {
+    final q = query.build();
+    try {
+      return q.updateProperties(limit: limit, {
+        if (name != ignore) 2: name as String?,
+        if (old != ignore) 3: old as int?,
+      });
+    } finally {
+      q.close();
+    }
+  }
+}
+
+extension StudentDBModelQueryBuilderUpdate
+    on QueryBuilder<StudentDBModel, StudentDBModel, QOperations> {
+  _StudentDBModelQueryUpdate get updateFirst =>
+      _StudentDBModelQueryBuilderUpdateImpl(this, limit: 1);
+
+  _StudentDBModelQueryUpdate get updateAll =>
+      _StudentDBModelQueryBuilderUpdateImpl(this);
 }
 
 extension StudentDBModelQueryFilter
     on QueryBuilder<StudentDBModel, StudentDBModel, QFilterCondition> {
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition> idEqualTo(
-    Id value,
-  ) {
+    String value, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'id', value: value),
+        EqualCondition(property: 1, value: value, caseSensitive: caseSensitive),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  idGreaterThan(Id value, {bool include = false}) {
+  idGreaterThan(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.greaterThan(
-          include: include,
-          property: r'id',
+        GreaterCondition(
+          property: 1,
           value: value,
+          caseSensitive: caseSensitive,
         ),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  idLessThan(Id value, {bool include = false}) {
+  idGreaterThanOrEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.lessThan(
-          include: include,
-          property: r'id',
+        GreaterOrEqualCondition(
+          property: 1,
           value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idLessThan(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        LessCondition(property: 1, value: value, caseSensitive: caseSensitive),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idLessThanOrEqualTo(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        LessOrEqualCondition(
+          property: 1,
+          value: value,
+          caseSensitive: caseSensitive,
         ),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition> idBetween(
-    Id lower,
-    Id upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.between(
-          property: r'id',
-          lower: lower,
-          includeLower: includeLower,
-          upper: upper,
-          includeUpper: includeUpper,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  nameEqualTo(String value, {bool caseSensitive = true}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.equalTo(
-          property: r'name',
-          value: value,
-          caseSensitive: caseSensitive,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  nameGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.greaterThan(
-          include: include,
-          property: r'name',
-          value: value,
-          caseSensitive: caseSensitive,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  nameLessThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.lessThan(
-          include: include,
-          property: r'name',
-          value: value,
-          caseSensitive: caseSensitive,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  nameBetween(
     String lower,
     String upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.between(
-          property: r'name',
+        BetweenCondition(
+          property: 1,
           lower: lower,
-          includeLower: includeLower,
           upper: upper,
-          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        StartsWithCondition(
+          property: 1,
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        EndsWithCondition(
+          property: 1,
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        ContainsCondition(
+          property: 1,
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition> idMatches(
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        MatchesCondition(
+          property: 1,
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const EqualCondition(property: 1, value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  idIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const GreaterCondition(property: 1, value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const IsNullCondition(property: 2));
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameIsNotNull() {
+    return QueryBuilder.apply(not(), (query) {
+      return query.addFilterCondition(const IsNullCondition(property: 2));
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameEqualTo(String? value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        EqualCondition(property: 2, value: value, caseSensitive: caseSensitive),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameGreaterThan(String? value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        GreaterCondition(
+          property: 2,
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameGreaterThanOrEqualTo(String? value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        GreaterOrEqualCondition(
+          property: 2,
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameLessThan(String? value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        LessCondition(property: 2, value: value, caseSensitive: caseSensitive),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameLessThanOrEqualTo(String? value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        LessOrEqualCondition(
+          property: 2,
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  nameBetween(String? lower, String? upper, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        BetweenCondition(
+          property: 2,
+          lower: lower,
+          upper: upper,
           caseSensitive: caseSensitive,
         ),
       );
@@ -329,8 +436,8 @@ extension StudentDBModelQueryFilter
   nameStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.startsWith(
-          property: r'name',
+        StartsWithCondition(
+          property: 2,
           value: value,
           caseSensitive: caseSensitive,
         ),
@@ -342,8 +449,8 @@ extension StudentDBModelQueryFilter
   nameEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.endsWith(
-          property: r'name',
+        EndsWithCondition(
+          property: 2,
           value: value,
           caseSensitive: caseSensitive,
         ),
@@ -355,8 +462,8 @@ extension StudentDBModelQueryFilter
   nameContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.contains(
-          property: r'name',
+        ContainsCondition(
+          property: 2,
           value: value,
           caseSensitive: caseSensitive,
         ),
@@ -368,8 +475,8 @@ extension StudentDBModelQueryFilter
   nameMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.matches(
-          property: r'name',
+        MatchesCondition(
+          property: 2,
           wildcard: pattern,
           caseSensitive: caseSensitive,
         ),
@@ -381,7 +488,7 @@ extension StudentDBModelQueryFilter
   nameIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'name', value: ''),
+        const EqualCondition(property: 2, value: ''),
       );
     });
   }
@@ -390,62 +497,73 @@ extension StudentDBModelQueryFilter
   nameIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.greaterThan(property: r'name', value: ''),
+        const GreaterCondition(property: 2, value: ''),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  oldEqualTo(int value) {
+  oldIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const IsNullCondition(property: 3));
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  oldIsNotNull() {
+    return QueryBuilder.apply(not(), (query) {
+      return query.addFilterCondition(const IsNullCondition(property: 3));
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  oldEqualTo(int? value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'old', value: value),
+        EqualCondition(property: 3, value: value),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  oldGreaterThan(int value, {bool include = false}) {
+  oldGreaterThan(int? value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.greaterThan(
-          include: include,
-          property: r'old',
-          value: value,
-        ),
+        GreaterCondition(property: 3, value: value),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  oldLessThan(int value, {bool include = false}) {
+  oldGreaterThanOrEqualTo(int? value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.lessThan(
-          include: include,
-          property: r'old',
-          value: value,
-        ),
+        GreaterOrEqualCondition(property: 3, value: value),
       );
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
-  oldBetween(
-    int lower,
-    int upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-  }) {
+  oldLessThan(int? value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(LessCondition(property: 3, value: value));
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  oldLessThanOrEqualTo(int? value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.between(
-          property: r'old',
-          lower: lower,
-          includeLower: includeLower,
-          upper: upper,
-          includeUpper: includeUpper,
-        ),
+        LessOrEqualCondition(property: 3, value: value),
+      );
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterFilterCondition>
+  oldBetween(int? lower, int? upper) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        BetweenCondition(property: 3, lower: lower, upper: upper),
       );
     });
   }
@@ -454,109 +572,176 @@ extension StudentDBModelQueryFilter
 extension StudentDBModelQueryObject
     on QueryBuilder<StudentDBModel, StudentDBModel, QFilterCondition> {}
 
-extension StudentDBModelQueryLinks
-    on QueryBuilder<StudentDBModel, StudentDBModel, QFilterCondition> {}
-
 extension StudentDBModelQuerySortBy
     on QueryBuilder<StudentDBModel, StudentDBModel, QSortBy> {
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByName() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortById({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'name', Sort.asc);
+      return query.addSortBy(1, caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByNameDesc() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByIdDesc({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'name', Sort.desc);
+      return query.addSortBy(1, sort: Sort.desc, caseSensitive: caseSensitive);
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByName({
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(2, caseSensitive: caseSensitive);
+    });
+  }
+
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByNameDesc({
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(2, sort: Sort.desc, caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByOld() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'old', Sort.asc);
+      return query.addSortBy(3);
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> sortByOldDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'old', Sort.desc);
+      return query.addSortBy(3, sort: Sort.desc);
     });
   }
 }
 
 extension StudentDBModelQuerySortThenBy
     on QueryBuilder<StudentDBModel, StudentDBModel, QSortThenBy> {
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenById() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenById({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'id', Sort.asc);
+      return query.addSortBy(1, caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByIdDesc() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByIdDesc({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'id', Sort.desc);
+      return query.addSortBy(1, sort: Sort.desc, caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByName() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByName({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'name', Sort.asc);
+      return query.addSortBy(2, caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByNameDesc() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByNameDesc({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'name', Sort.desc);
+      return query.addSortBy(2, sort: Sort.desc, caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByOld() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'old', Sort.asc);
+      return query.addSortBy(3);
     });
   }
 
   QueryBuilder<StudentDBModel, StudentDBModel, QAfterSortBy> thenByOldDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'old', Sort.desc);
+      return query.addSortBy(3, sort: Sort.desc);
     });
   }
 }
 
 extension StudentDBModelQueryWhereDistinct
     on QueryBuilder<StudentDBModel, StudentDBModel, QDistinct> {
-  QueryBuilder<StudentDBModel, StudentDBModel, QDistinct> distinctByName({
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterDistinct> distinctByName({
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'name', caseSensitive: caseSensitive);
+      return query.addDistinctBy(2, caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<StudentDBModel, StudentDBModel, QDistinct> distinctByOld() {
+  QueryBuilder<StudentDBModel, StudentDBModel, QAfterDistinct> distinctByOld() {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'old');
+      return query.addDistinctBy(3);
     });
   }
 }
 
-extension StudentDBModelQueryProperty
-    on QueryBuilder<StudentDBModel, StudentDBModel, QQueryProperty> {
-  QueryBuilder<StudentDBModel, int, QQueryOperations> idProperty() {
+extension StudentDBModelQueryProperty1
+    on QueryBuilder<StudentDBModel, StudentDBModel, QProperty> {
+  QueryBuilder<StudentDBModel, String, QAfterProperty> idProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'id');
+      return query.addProperty(1);
     });
   }
 
-  QueryBuilder<StudentDBModel, String, QQueryOperations> nameProperty() {
+  QueryBuilder<StudentDBModel, String?, QAfterProperty> nameProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'name');
+      return query.addProperty(2);
     });
   }
 
-  QueryBuilder<StudentDBModel, int, QQueryOperations> oldProperty() {
+  QueryBuilder<StudentDBModel, int?, QAfterProperty> oldProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'old');
+      return query.addProperty(3);
+    });
+  }
+}
+
+extension StudentDBModelQueryProperty2<R>
+    on QueryBuilder<StudentDBModel, R, QAfterProperty> {
+  QueryBuilder<StudentDBModel, (R, String), QAfterProperty> idProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addProperty(1);
+    });
+  }
+
+  QueryBuilder<StudentDBModel, (R, String?), QAfterProperty> nameProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addProperty(2);
+    });
+  }
+
+  QueryBuilder<StudentDBModel, (R, int?), QAfterProperty> oldProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addProperty(3);
+    });
+  }
+}
+
+extension StudentDBModelQueryProperty3<R1, R2>
+    on QueryBuilder<StudentDBModel, (R1, R2), QAfterProperty> {
+  QueryBuilder<StudentDBModel, (R1, R2, String), QOperations> idProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addProperty(1);
+    });
+  }
+
+  QueryBuilder<StudentDBModel, (R1, R2, String?), QOperations> nameProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addProperty(2);
+    });
+  }
+
+  QueryBuilder<StudentDBModel, (R1, R2, int?), QOperations> oldProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addProperty(3);
     });
   }
 }

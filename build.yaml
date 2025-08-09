@@ -27,6 +27,10 @@ targets:
               version: "3.38"
               modules: [fts5]
 
+      # Disable generator of isar community for isar generator working
+      isar_community_generator:
+        enabled: false
+
       # Configuring this builder isn't required for most apps. In our case, we
       # want to compile the web worker in `web/worker.dart` to JS and we use the
       # build system for that.

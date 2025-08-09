@@ -1,0 +1,8 @@
+- Isar community: 
+    don't support web
+- Isar: 
+    Web error: IsarError: Operation not supported. You might need to use a different flavor of Isar. 
+- Drift: 
+    => ok
+- tostore: 
+    => ok

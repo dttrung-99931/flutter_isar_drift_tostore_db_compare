@@ -1,12 +1,13 @@
-import 'package:isar_community/isar.dart';
+import 'package:isar/isar.dart';
 
 part 'student_db_model.g.dart';
 
-@Collection()
+@collection
 class StudentDBModel {
-  Id id = Isar.autoIncrement;
+  final String id;
+  String? name;
 
-  late String name;
+  int? old;
 
-  late int old;
+  StudentDBModel({required this.id, this.name, this.old});
 }

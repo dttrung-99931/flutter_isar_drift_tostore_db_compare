@@ -20,6 +20,11 @@ dependencies:
     path: c:/Projects/frontline-frontend/vendor/isar-community/packages/isar_community_flutter_libs
   path_provider: ^2.1.5
 
+  isar:
+    path: c:/Projects/frontline-frontend/vendor/isar/packages/isar
+  isar_flutter_libs:
+    path: c:/Projects/frontline-frontend/vendor/isar/packages/isar_flutter_libs
+
   # Drift db
   drift: ^2.26.1
   drift_flutter: ^0.2.5

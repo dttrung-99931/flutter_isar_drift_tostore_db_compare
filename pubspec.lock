@@ -384,6 +384,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.5"
+  isar:
+    dependency: "direct main"
+    description:
+      path: "c:\\Projects\\frontline-frontend\\vendor\\isar\\packages\\isar"
+      relative: false
+    source: path
+    version: "0.0.0-placeholder"
   isar_community:
     dependency: "direct main"
     description:
@@ -405,6 +412,13 @@ packages:
       relative: false
     source: path
     version: "3.2.0-dev.1"
+  isar_flutter_libs:
+    dependency: "direct main"
+    description:
+      path: "c:\\Projects\\frontline-frontend\\vendor\\isar\\packages\\isar_flutter_libs"
+      relative: false
+    source: path
+    version: "0.0.0-placeholder"
   js:
     dependency: transitive
     description:
