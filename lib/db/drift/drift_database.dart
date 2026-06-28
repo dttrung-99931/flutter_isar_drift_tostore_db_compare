@@ -5,6 +5,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:test_web_local_db/db/database.dart';
 import 'package:test_web_local_db/db/drift/models/student_drift_db_model.dart';
+import 'package:test_web_local_db/db/isar/models/student_db_model.dart';
 import 'package:test_web_local_db/entity/student.dart';
 
 part 'drift_database.g.dart';
@@ -62,6 +63,9 @@ class AppDriftDatabase extends _$AppDriftDatabase implements Database {
   @override
   Future<void> insertStudent(Student student) async {
     await into(studentDriftDBModel).insert(
+      StudentDriftDBModelCompanion.insert(name: student.name, old: student.old),
+    );
+    await update(studentDriftDBModel).replace(
       StudentDriftDBModelCompanion.insert(name: student.name, old: student.old),
     );
   }
